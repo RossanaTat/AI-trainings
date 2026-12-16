@@ -1,0 +1,1215 @@
+---
+title: "Working with AI in Research"
+author: "Rossana Tatulli (DECDG - GPID Team)"
+date: 2026-12-16
+date-format: "D MMMM YYYY"
+lang: en
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    css: application.css
+    slide-level: 2
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    transition: none
+    background-transition: none
+    slide-number: c/t
+    show-slide-number: all
+    progress: true
+    controls: true
+    controls-layout: edges
+    hash: true
+    navigation-mode: linear
+    embed-resources: true
+    preview-links: false
+    auto-stretch: false
+    include-in-header:
+      text: |
+        <style>
+        .reveal .slides section.risk-slide {
+          height: 660px;
+          min-height: 660px;
+          text-align: left;
+        }
+        .reveal .section-label {
+          margin: 0 0 11px;
+          color: #485664;
+          font-size: .47em;
+          font-weight: 700;
+          letter-spacing: .10em;
+          text-transform: uppercase;
+        }
+        .reveal .section-label p { margin: 0; color: inherit; }
+        .reveal .risk-slide h2 { margin-bottom: .35em; }
+        .reveal .risk-list { margin-top: 8px; }
+        .reveal .risk-row {
+          display: grid;
+          grid-template-columns: 36% 1fr;
+          column-gap: 30px;
+          align-items: center;
+          padding: 21px 0;
+          border-bottom: 1px solid #dee2e6;
+          min-height: 112px;
+          box-sizing: border-box;
+        }
+        .reveal .risk-row:last-child { border-bottom: none; }
+        .reveal .risk-row h3 {
+          margin: 0;
+          font-size: .94em;
+          line-height: 1.32;
+          letter-spacing: 0;
+          text-transform: none;
+        }
+        .reveal .risk-row p {
+          margin: 0;
+          font-size: .85em;
+          line-height: 1.42;
+        }
+        .reveal .risk-slide .panel-note {
+          margin-top: 13px;
+          font-size: .78em;
+          line-height: 1.4;
+        }
+        .reveal .risk-slide .panel-note p { margin: 0; }
+        .reveal .source-line {
+          position: absolute;
+          left: 38px;
+          bottom: 18px;
+          margin: 0;
+          font-size: .40em;
+          line-height: 1.3;
+          color: #485664;
+        }
+        .reveal .source-line p { margin: 0; color: inherit; }
+        .reveal .source-line a { color: #485664; text-decoration: underline; }
+        .reveal .slides section.training-slide {
+          height: 660px;
+          min-height: 660px;
+          text-align: left;
+        }
+        .reveal .training-slide h2 { margin-bottom: .42em; }
+        .reveal .training-slide h3 {
+          text-transform: none;
+          letter-spacing: 0;
+        }
+        .reveal .training-slide .panel-note {
+          margin-top: 18px;
+          font-size: .76em;
+          line-height: 1.4;
+        }
+        .reveal .training-slide .panel-note p { margin: 0; }
+        .reveal .question-slide h2 {
+          max-width: 1030px;
+          margin: 133px 34px 0;
+          padding: 0 0 0 26px;
+          border-bottom: none;
+          border-left: 5px solid #0ea2bd;
+          font-size: 1.65em;
+          line-height: 1.34;
+        }
+        .reveal .objective-grid {
+          display: grid;
+          grid-template-columns: 54% 1fr;
+          gap: 28px;
+          margin-top: 18px;
+          align-items: stretch;
+        }
+        .reveal .objective-lead {
+          margin: 4px 0 18px;
+          color: #044368;
+          font-size: 1.18em;
+          font-weight: 600;
+          line-height: 1.32;
+        }
+        .reveal .objective-definitions {
+          display: grid;
+          gap: 16px;
+        }
+        .reveal .definition-card {
+          padding: 13px 17px;
+          border-left: 3px solid #0ea2bd;
+          background: #e8f2f8;
+          border-radius: 0 6px 6px 0;
+        }
+        .reveal .definition-card h3 {
+          font-size: .83em;
+          margin: 0 0 5px;
+        }
+        .reveal .definition-card p {
+          font-size: .73em;
+          line-height: 1.42;
+          margin: 0;
+        }
+        .reveal .objective-placeholder {
+          min-height: 340px;
+          border: 2px dashed #9eb8c8;
+          border-radius: 8px;
+          background: #f7f8f8;
+          padding: 18px 22px;
+          box-sizing: border-box;
+        }
+        .reveal .objective-placeholder p {
+          margin: 0;
+          color: #485664;
+          font-size: .62em;
+        }
+        .reveal .objective-task {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          margin-top: 24px;
+          padding: 12px 17px;
+          background: #e8f2f8;
+          border-radius: 6px;
+          font-size: .78em;
+          color: #044368;
+        }
+        .reveal .task-label { font-weight: 700; }
+        .reveal .task-blank {
+          display: block;
+          flex: 1;
+          min-height: 23px;
+          border-bottom: 1px solid #9eb8c8;
+        }
+        .reveal .responsibility-lead {
+          margin: 13px 0 25px;
+          color: #044368;
+          font-size: 1.06em;
+          font-weight: 600;
+        }
+        .reveal .responsibility-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+        }
+        .reveal .responsibility-card {
+          min-height: 259px;
+          padding: 22px;
+          border: 1px solid #dee2e6;
+          border-top: 4px solid #044368;
+          border-radius: 6px;
+          background: #ffffff;
+          box-sizing: border-box;
+        }
+        .reveal .responsibility-card.agent {
+          border-top-color: #0ea2bd;
+          background: #e8f2f8;
+        }
+        .reveal .responsibility-card.record { border-top-color: #00689D; }
+        .reveal .role-label {
+          display: block;
+          margin-bottom: 13px;
+          color: #485664;
+          font-size: .48em;
+          font-weight: 700;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+        }
+        .reveal .responsibility-card h3 {
+          margin: 0 0 15px;
+          font-size: .91em;
+          line-height: 1.3;
+        }
+        .reveal .responsibility-card p {
+          margin: 0;
+          font-size: .78em;
+          line-height: 1.45;
+        }
+        .reveal .setup-intro {
+          margin: 36px 0 16px;
+          font-size: 1.17em;
+          line-height: 1.35;
+          font-weight: 600;
+          color: #044368;
+        }
+        .reveal .setup-description {
+          margin: 0 0 31px;
+          max-width: 1050px;
+          font-size: .89em;
+        }
+        .reveal .setup-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .reveal .setup-card {
+          padding: 27px 18px;
+          border: 1px solid #dee2e6;
+          border-top: 4px solid #0ea2bd;
+          border-radius: 6px;
+          background: #e8f2f8;
+          text-align: center;
+        }
+        .reveal .setup-card h3 {
+          margin: 0 0 13px;
+          font-size: .96em;
+        }
+        .reveal .setup-card p {
+          margin: 0;
+          color: #485664;
+          font-size: .68em;
+          line-height: 1.4;
+        }
+        .reveal .workflow-intro {
+          margin: 14px 0 24px;
+          color: #485664;
+          font-size: .85em;
+        }
+        .reveal .workflow-grid {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 17px;
+        }
+        .reveal .workflow-step {
+          position: relative;
+          min-height: 185px;
+          padding: 16px 13px;
+          border: 1px solid #dee2e6;
+          border-top: 4px solid #044368;
+          border-radius: 6px;
+          box-sizing: border-box;
+        }
+        .reveal .workflow-step:not(:last-child)::after {
+          content: "→";
+          position: absolute;
+          right: -17px;
+          top: 72px;
+          width: 16px;
+          color: #00689D;
+          font-size: .65em;
+          text-align: center;
+        }
+        .reveal .workflow-step.agent {
+          border-top-color: #0ea2bd;
+          background: #e8f2f8;
+        }
+        .reveal .workflow-step.record { border-top-color: #00689D; }
+        .reveal .step-number {
+          display: block;
+          margin-bottom: 6px;
+          font-size: .47em;
+          color: #485664;
+          font-weight: 700;
+        }
+        .reveal .workflow-step h3 {
+          margin: 0 0 9px;
+          font-size: .84em;
+          line-height: 1.3;
+        }
+        .reveal .workflow-step code { font-size: .53em; }
+        .reveal .workflow-step p {
+          margin: 10px 0 0;
+          font-size: .68em;
+          line-height: 1.35;
+        }
+        .reveal .workflow-lanes {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+          margin-top: 24px;
+        }
+        .reveal .workflow-lane {
+          border-left: 3px solid #0ea2bd;
+          padding: 10px 14px;
+          background: #f7f8f8;
+        }
+        .reveal .workflow-lane strong {
+          display: block;
+          margin-bottom: 7px;
+          font-size: .50em;
+          letter-spacing: .06em;
+          text-transform: uppercase;
+        }
+        .reveal .workflow-lane p {
+          margin: 0;
+          font-size: .66em;
+          line-height: 1.4;
+        }
+        </style>
+---
+
+## Why unstructured AI use creates risk {.risk-slide #practical-risks}
+
+::: {.section-label}
+Part I · Problems and risks
+:::
+
+::::: {.risk-list}
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Review becomes superficial</h3>
+:::
+::: {.risk-description}
+Polished output invites trust; growing output can push human review toward quick approval.
+:::
+::::
+
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Circular checks miss errors</h3>
+:::
+::: {.risk-description}
+Generated code and its tests may share a mistaken assumption. Passing tests alone cannot establish correctness.
+:::
+::::
+
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Decisions become hard to trace</h3>
+:::
+::: {.risk-description}
+Without shared records, others cannot reconstruct choices, challenge the work, or build on it.
+:::
+::::
+:::::
+
+::: {.panel-note}
+**The deeper question:** can we still understand and independently evaluate the work we accept?
+:::
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: 1.5–2 minutes.**
+
+This slide condenses the original workflow and organizational risks. Polished output can reduce scrutiny, while production can exceed the available capacity for careful review.
+
+Emphasize the circular-validation problem: tests may confirm the same mistaken assumption used to write the code. Tests remain useful, but we need to understand what they check and how the expected answers were established.
+
+Briefly retain the missing-context concern: the agent needs the relevant files, definitions, and conventions. An incomplete picture can lead to plausible but inappropriate choices. Return to project context when introducing the plugin.
+
+Shared records preserve the reasons for decisions, supporting scrutiny, reproduction, and handover. The final output alone cannot explain why a particular approach was chosen.
+
+**Transition:** these process problems become more serious when confidence in an answer exceeds our ability to assess it.
+:::
+
+## Why AI output can feel trustworthy {.risk-slide #trustworthy-appearance}
+
+::: {.section-label}
+Part I · Epistemic risks
+:::
+
+::::: {.risk-list}
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Confidence without calibration</h3>
+:::
+::: {.risk-description}
+A confident tone—or a cautious qualification—does not by itself tell us how reliable an answer is.
+:::
+::::
+
+:::: {.risk-row}
+::: {.risk-name}
+<h3>The fluency trap</h3>
+:::
+::: {.risk-description}
+Clear, polished writing can create an impression of careful reasoning even when the argument is flawed.
+:::
+::::
+
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Hallucination is structural</h3>
+:::
+::: {.risk-description}
+A plausible answer may contain invented facts or sources. Our workflow must allow for errors.
+:::
+::::
+:::::
+
+::: {.panel-note}
+**Confidence, clarity, and plausibility are not sufficient evidence of correctness.**
+:::
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: 2–2.5 minutes.**
+
+Introduce epistemic risks as risks to how we form beliefs, evaluate evidence, and judge what we know. Preserve the original distinction among the three concepts.
+
+First, expressed confidence is not a dependable measurement of factual reliability. A reassuring tone and a qualification both need to be assessed against evidence.
+
+Second, fluency concerns presentation: a well-organized explanation can look carefully reasoned even when its conclusion is unsupported.
+
+Third, hallucination concerns content: claims or references can be fabricated. The source's practical implication is that a workflow must anticipate possible errors and check consequential claims.
+
+These risks also affect research prose and interpretation. An elegant results table with a subtly mistaken explanation can be especially persuasive.
+
+**Transition:** presentation is only part of the problem. Our expertise and the way we use AI also shape what we are able to detect.
+:::
+
+## What happens to our own judgment {.risk-slide #research-judgment}
+
+::: {.section-label}
+Part I · Epistemic risks
+:::
+
+::::: {.risk-list}
+:::: {.risk-row}
+::: {.risk-name}
+<h3>The competence asymmetry</h3>
+:::
+::: {.risk-description}
+We spot mistakes more easily in our own field. Beyond it, unnoticed errors can create false confidence.
+:::
+::::
+
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Sycophancy as contamination</h3>
+:::
+::: {.risk-description}
+Our framing can encourage agreement with our assumptions, weakening the answer as an independent challenge.
+:::
+::::
+
+:::: {.risk-row}
+::: {.risk-name}
+<h3>Erosion of your own calibration</h3>
+:::
+::: {.risk-description}
+When AI takes over tasks that develop expertise, we risk weakening our ability to judge future work.
+:::
+::::
+:::::
+
+::: {.panel-note}
+**The epistemic gap grows** when output advances faster than our understanding, ownership, and independent evaluation.
+:::
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: 2.5–3.5 minutes.**
+
+Give this slide the most attention. Being experienced in one field does not automatically equip us to assess another. An economist may recognize a problem with identification while finding it harder to evaluate software architecture; the reverse can be true for a developer. Where we need assistance, our own error detection may be weakest.
+
+For sycophancy, keep the original regression example in paraphrase: a request to validate a specification invites a different conversation from a request to identify its weakest assumptions. A critical prompt is useful, but does not make the model an independent expert.
+
+For erosion of calibration, preserve the original learning mechanism:
+
+**Doing the work → assessing it → finding mistakes → revising our judgment.**
+
+Habitually delegating the tasks that build expertise can reduce this practice and feedback. The implication is to be deliberate about the analytical work we continue to do ourselves.
+
+Close on the original central concern: can we explain the choices, assess the evidence, and take responsibility for the result? This provides the transition to the operating principles and the application.
+:::
+
+## How do we use AI while preserving our ability to understand, challenge, and take responsibility for the research? {.training-slide .question-slide #transition-question}
+
+::: {.notes}
+**Suggested time: 20–30 seconds.**
+
+Pause on the question. It connects the epistemic risks to the way we organize AI-assisted work. Introduce the practical framework: the objective, the division of responsibility, the setup, and the workflow. Then follow the human-capital and poverty example through the five stages.
+:::
+
+## Objective: demonstrate an AI-assisted workflow {.training-slide #workflow-objective}
+
+::: {.objective-grid}
+<div class="objective-copy">
+<div class="section-label"><p>AI-assisted research</p></div>
+<p class="objective-lead">Efficient and responsible AI use</p>
+<div class="objective-definitions">
+<div class="definition-card">
+<h3>Efficient</h3>
+<p>Reduce avoidable effort and preserve human time for judgment, interpretation, and review.</p>
+</div>
+<div class="definition-card">
+<h3>Responsible</h3>
+<p>Keep decisions, evidence, uncertainty, checks, and limitations visible so the work can be challenged and reproduced.</p>
+</div>
+</div>
+</div>
+<div class="objective-output">
+<div class="screenshot-window result-chart-window">
+<img src="assets/hci-poverty-result.webp" alt="Recorded Colombia 2014 illustration: poverty headcount is 10.94% at baseline and 9.13% under the assumed uniform welfare scenario.">
+</div>
+<p>Illustration assuming a uniform 10.52% welfare increase.<br>Fixed Colombia 2014 distribution.</p>
+</div>
+:::
+
+<div class="objective-task"><span class="task-label">Task</span><span class="task-text">Explore poverty under an HCI+-linked earnings scenario, with an explicit assumption about household welfare.</span></div>
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: 45–60 seconds.**
+
+Introduce the real exercise: starting with a broad human-capital and poverty question, we agreed on a single-country, static conditional benchmark. The output image previews the recorded Colombia 2014 result. The walkthrough explains how the question was narrowed, what was assumed, what was checked, and what remains outstanding.
+
+Preserve the two purposes of the original opening. Efficiency means reducing avoidable effort while keeping time for judgment, interpretation, and review. Responsibility means leaving an inspectable record of decisions, evidence, uncertainty, data provenance, tests, and unresolved issues.
+
+The chart is a training illustration under an approved welfare-scaling assumption. It is not an estimated policy effect. Do not claim a particular time saving: the session took several rounds to narrow the task. Its useful lesson includes learning to bound the first exercise.
+
+The original live run succeeded. Later review fixes were checked, but the live analysis was not rerun after those fixes. The saved result is shown with that status at the end of the walkthrough.
+:::
+
+## Judgment stays with the researcher {.training-slide #researcher-responsibility}
+
+<p class="responsibility-lead">AI accelerates execution. Humans own the research.</p>
+
+::: {.responsibility-grid}
+<div class="responsibility-card human">
+  <span class="role-label">Human</span>
+  <h3>Choose and approve</h3>
+  <p>The question, methods, assumptions, interpretation, and final use.</p>
+</div>
+<div class="responsibility-card agent">
+  <span class="role-label">AI agent</span>
+  <h3>Implement and check</h3>
+  <p>Data, code, diagnostics, tests, fixes, and documentation.</p>
+</div>
+<div class="responsibility-card record">
+  <span class="role-label">Shared evidence</span>
+  <h3>Keep a clear record</h3>
+  <p>Decisions, checks, limitations, and unresolved issues.</p>
+</div>
+:::
+
+::: {.panel-note}
+You should be able to explain **what was done, why, and what could be wrong.**
+:::
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: about 1 minute.**
+
+Keep the accountability boundary clear. The researcher chooses the question, estimand, assumptions, data authority, methodological approach, sensitivities, and acceptance criteria. The researcher also interprets results and approves their final use.
+
+The AI agent carries out bounded work: translating a plan into scripts, acquiring and processing data, debugging, executing checks and reviews, and maintaining documentation and provenance.
+
+AI-generated review findings support the decision; they do not approve the work. The researcher decides what passes, what needs correction, and which limitations can be accepted.
+
+The shared record makes those decisions and checks available for inspection, reruns, and future work.
+:::
+
+## Run `/cg-setup` {.training-slide #project-setup}
+
+<p class="setup-intro">Set up the project for structured AI-assisted work.</p>
+<p class="setup-description">Documentation, reproducibility, and transparency become part of the project structure.</p>
+
+::: {.setup-grid}
+<div class="setup-card">
+  <h3>Agents</h3>
+  <p>Roles for different tasks</p>
+</div>
+<div class="setup-card">
+  <h3>Skills</h3>
+  <p>Guidance for common tasks</p>
+</div>
+<div class="setup-card">
+  <h3>Prompts</h3>
+  <p>Structured steps</p>
+</div>
+<div class="setup-card">
+  <h3>Instructions</h3>
+  <p>Project conventions</p>
+</div>
+:::
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: 45–60 seconds.**
+
+Introduce Compound GPID as the plugin that provides a structure for AI-assisted technical and research work. This slide assumes the plugin is available and introduces project setup; it is not an installation walkthrough.
+
+Explain the four component labels briefly: agents provide specialized roles; skills provide task guidance; prompts organize the stages; instructions carry the project's conventions and constraints.
+
+Keep the original message that documentation, reproducibility, and transparency are built into the working structure. Setup supports good practice; the researcher still needs to understand and exercise judgment.
+
+The component counts are intentionally omitted because they can change as the plugin develops.
+:::
+
+## The workflow {.training-slide #research-workflow}
+
+<p class="workflow-intro">The workflow keeps judgment visible while execution moves forward.</p>
+
+::: {.workflow-grid}
+<div class="workflow-step human">
+  <span class="step-number">01</span>
+  <h3>Brainstorm</h3>
+  <code>/cr-brainstorm</code>
+  <p>Surface choices</p>
+</div>
+<div class="workflow-step human">
+  <span class="step-number">02</span>
+  <h3>Plan</h3>
+  <code>/cr-plan</code>
+  <p>Agree the specification</p>
+</div>
+<div class="workflow-step agent">
+  <span class="step-number">03</span>
+  <h3>Work</h3>
+  <code>/cr-work</code>
+  <p>Execute the approved plan</p>
+</div>
+<div class="workflow-step human">
+  <span class="step-number">04</span>
+  <h3>Review</h3>
+  <code>/cr-review</code>
+  <p>Challenge the work</p>
+</div>
+<div class="workflow-step record">
+  <span class="step-number">05</span>
+  <h3>Compound</h3>
+  <code>/cr-compound</code>
+  <p>Keep decisions and lessons</p>
+</div>
+:::
+
+::: {.workflow-lanes}
+<div class="workflow-lane">
+  <strong>Human</strong>
+  <p>Question, assumptions, acceptance criteria, sign-off.</p>
+</div>
+<div class="workflow-lane">
+  <strong>AI agent</strong>
+  <p>Data, code, diagnostics, fixes, tests, documentation.</p>
+</div>
+<div class="workflow-lane">
+  <strong>Shared record</strong>
+  <p>Specification, evidence, review, reproducible outputs.</p>
+</div>
+:::
+
+::: {.panel-note}
+At review, **AI identifies issues; the researcher decides what passes.**
+:::
+
+::: {.source-line}
+Source: [Compound GPID plugin philosophy](https://gpid-wb.github.io/compound-gpid/p-philosophy.html).
+:::
+
+::: {.notes}
+**Suggested time: 1.5–2 minutes.**
+
+Present the same five-stage research workflow as the supplied example. The project uses the common setup command, followed by the research module's commands with the /cr- prefix.
+
+Brainstorm makes the question, alternatives, assumptions, and consequential choices explicit. Plan turns the chosen approach into a specification with acceptance criteria. Work implements the approved plan and leaves inspectable outputs.
+
+Review challenges the implementation and its evidence. The researcher judges the findings, requests fixes or reruns, and accepts any remaining limitations. The review agents do not replace independent evidence or qualified human review.
+
+Compound captures verified decisions and lessons so later work can build on them. Throughout the sequence, preserve the human, agent, and shared-record responsibilities shown below the workflow.
+
+Now apply the same sequence to the actual HCI+ and PIP session. The following slides combine exchanges and outputs around the research decisions that matter; they are not a transcript of every step.
+:::
+
+## From a broad question to a research design {.application-slide #application-brief}
+
+<p class="application-intro"><span class="application-stage">/cr-brainstorm</span> · Start with the actual research brief.</p>
+
+::: {.application-columns}
+<div class="prompt-transcript">
+<span class="application-label">Opening prompt · verbatim</span>
+<p><code>/cr-brainstorm</code></p>
+<p>I want to study how much monetary poverty could be reduced through improvements in human capital, using HCI+ and PIP.</p>
+<p>Help me clarify this question and identify a useful, feasible first empirical exercise. Use the project background and available tools to assess what we can do. Ask me the questions needed to refine the scope before recommending an approach.</p>
+<p>The analysis will be discussed with economists. Challenge my framing where needed, make assumptions and evidence gaps explicit, and explain what the proposed exercise could establish about the broader question.</p>
+<p>Let's agree on the first task before moving to planning.</p>
+</div>
+<div class="application-callouts">
+<div class="application-callout">
+<span class="callout-number">01 · QUESTION</span>
+<h3>Start with the problem</h3>
+<p>Human capital, poverty, and a useful first exercise.</p>
+</div>
+<div class="application-callout">
+<span class="callout-number">02 · STANDARD</span>
+<h3>Invite challenge</h3>
+<p>Make assumptions and evidence gaps explicit.</p>
+</div>
+<div class="application-callout">
+<span class="callout-number">03 · HUMAN DECISION</span>
+<h3>Agree before planning</h3>
+<p>The first task still needs a clear boundary.</p>
+</div>
+</div>
+:::
+
+::: {.notes}
+**Suggested time: 1.5–2 minutes.**
+
+This is the actual opening prompt, transcribed without changing its wording. It is presented as a transcript, not a fabricated screenshot. Source: `hci-poverty-brainstorm-prompt.md`, also included in the source bundle.
+
+Explain the three jobs of the prompt: state the substantive question, set a standard for the conversation, and retain agreement on the first task before planning. The prompt does not already contain the final country, poverty line, welfare mapping, or implementation method.
+
+The exercise ran on the `training` branch under the study identifier `hci-poverty-training`. The repository already contained earlier Colombia work. A branch did not make that context disappear; the setup instruction required earlier choices to be treated as background until explicitly approved for this study. Keep this detail in the discussion if someone asks about starting from an existing project.
+
+The brainstorm required several exchanges. Do not present this as an instant, perfectly scoped first prompt. The useful behavior was to surface the consequential choices and then bound the demonstration.
+:::
+
+## The chat asks before it assumes {.application-slide #application-questions}
+
+<p class="application-intro">What should the first exercise help economists judge?</p>
+
+::: {.application-columns}
+<div>
+<div class="screenshot-window question-window">
+<img src="assets/brainstorm-question.webp" alt="Actual agent question distinguishing feasibility, conditional potential, and assessment of a specific intervention. The screenshot was captured before a choice was selected.">
+</div>
+<p class="application-caption">Actual chat excerpt · the screenshot precedes the selection.</p>
+</div>
+<div class="application-callouts">
+<div class="application-callout">
+<span class="callout-number">MY CHOICE</span>
+<h3>Conditional potential</h3>
+<p>Poverty changes under stated assumptions.</p>
+</div>
+<div class="application-callout">
+<span class="callout-number">SCOPE AGREED</span>
+<h3>One country, one scenario</h3>
+<p>A static first exercise.</p>
+</div>
+<div class="application-callout">
+<span class="callout-number">OUTCOME AGREED</span>
+<h3>Poverty headcount</h3>
+<p>The share below the poverty line.</p>
+</div>
+</div>
+:::
+
+<div class="application-takeaway">The answers determine <strong>what the analysis can claim.</strong></div>
+
+::: {.notes}
+**Suggested time: 2–3 minutes.**
+
+The screenshot is an actual excerpt of the first scoping question. Rossana explicitly chose “Explore conditional potential.” It is a substantive choice: estimate how poverty changes under transparent assumptions, without claiming that a feasible policy has an identified effect of that size.
+
+The two further callouts summarize later decisions; they are not presented as answers already visible in this screenshot. The final plan confirms a one-country, static benchmark and a headcount outcome. Other exchanges addressed beneficiaries and time horizon, country and poverty-line selection, the HCI+ interpretation, and data access.
+
+You do not need to show all those exchanges. Explain the three decisions above and mention that an equally important question was how earnings gains reach household welfare. That link is developed on the approach slide.
+
+This makes the earlier epistemic discussion concrete: a fluent response to “how much poverty can human capital reduce?” could hide the difference between a conditional calculation and a policy-effect estimate. Here that difference became an explicit research decision.
+
+Evidence: `assets/brainstorm-question.webp`; the approved choices are visible in `assets/plan-choices.webp`.
+:::
+
+## The brainstorm becomes a reviewable artifact {.application-slide #application-brainstorm-record}
+
+<p class="application-intro">The decisions are saved where the researcher and the next workflow step can use them.</p>
+
+<div class="screenshot-window brainstorm-window">
+<img src="assets/brainstorm-saved.webp" alt="Actual confirmation that the brainstorm was finalized and saved under .cg-docs/brainstorms; scoping and decision records were updated separately.">
+</div>
+<p class="application-caption">Actual save confirmation · the cards below summarize the agreed decisions.</p>
+
+::: {.application-cards}
+<div class="application-card">
+<span class="application-label">Scope</span>
+<h3>A bounded first exercise</h3>
+<p>One country. One scenario. Poverty headcount.</p>
+</div>
+<div class="application-card selected">
+<span class="application-label">Assumption</span>
+<h3>Make the welfare link explicit</h3>
+<p>Apply the same proportional gain to every household.</p>
+</div>
+<div class="application-card">
+<span class="application-label">Boundary</span>
+<h3>A conditional illustration</h3>
+<p>No policy-effect estimate or transition over time.</p>
+</div>
+:::
+
+<div class="application-takeaway">Review the record, approve the approach, then hand it to <code>/cr-plan</code>.</div>
+
+::: {.notes}
+**Suggested time: 1.5–2 minutes.**
+
+The saved brainstorm is the bridge between a conversation and a plan. The screenshot is the session's actual save confirmation, not a screenshot of the document body. The three cards are a concise presentation summary of decisions evidenced in the session and approved plan.
+
+The brainstorm path was `.cg-docs/brainstorms/2026-12-16-hci-poverty-training-static-benchmark.md`. Separate study records were also maintained under `c-research/scoping/` and `c-research/normative-decisions/`.
+
+The saved confirmation says that planning and implementation had not yet begun. That is the useful boundary to explain: agreeing on the research design is a distinct step from executing it.
+
+Point out that the record preserves a decision that must remain visible later: an earnings interpretation does not establish the assumed proportional increase in all household welfare. Saving that decision makes it available to planning, review, and future reuse.
+
+Evidence: `assets/brainstorm-saved.webp` and `assets/plan-choices.webp`.
+:::
+
+## Finalize the approach {.application-slide #application-approach}
+
+<p class="application-intro"><span class="application-stage">/cr-brainstorm</span> · Choose a feasible first contribution and make its main limitation visible.</p>
+
+::: {.application-cards .approach-cards}
+<div class="application-card selected">
+<span class="choice-tag">Selected</span>
+<h3>Uniform welfare benchmark</h3>
+<p>Apply one proportional gain to the observed welfare distribution.</p>
+<p><strong>Strength:</strong> simple and transparent.</p>
+<p><strong>Trade-off:</strong> a strong transmission assumption.</p>
+</div>
+<div class="application-card">
+<span class="choice-tag deferred">Deferred</span>
+<h3>A richer earnings pathway</h3>
+<p>Model the labour-earnings component of household welfare separately.</p>
+<p><strong>Benefit:</strong> a more detailed transmission story.</p>
+<p><strong>Cost:</strong> more inputs and research choices.</p>
+</div>
+:::
+
+<div class="challenge-note">
+<span class="application-label">Challenge to the chosen approach</span>
+<p>HCI+ describes earnings potential. Applying that gain to <strong>all household welfare</strong> remains an assumption.</p>
+</div>
+
+::: {.notes}
+**Suggested time: 2–3 minutes.**
+
+The final brainstorm confirmation explicitly records the selected uniform-welfare benchmark and a richer labour-earnings-component alternative that was deliberately deferred. These two cards are shortened summaries, not quotations or a claim that the agent compared three fully developed models.
+
+The economic link has two parts. First, the approved conversion uses the HCI+ log-earnings scale: a 10-index-point increase implies an earnings factor of `exp(0.1)`, or approximately 10.52% higher earnings potential. Second, the researcher assumes that this same proportional gain applies to all household welfare. The second part is not supplied by the index definition.
+
+Explain the main threat in plain language: households can receive welfare from sources that do not move in proportion to the relevant earnings gain. The benchmark also holds weights and the survey distribution fixed apart from the assumed scaling. It does not model cohorts, labour-market adjustment, behavioural responses, prices, or a policy's implementation.
+
+The selected approach was appropriate for a small training demonstration with an explicit interpretation boundary. The deferred alternative remains future research, not an unfinished requirement for this demonstration.
+
+Evidence: the full `assets/brainstorm-saved.webp` records the choice and the deferred alternative; `assets/plan-choices.webp` fixes the assumption. The later review and fix record distinguishes verification of the earnings equation from approval of the welfare assumption.
+:::
+
+## The implementation contract {.application-slide #application-contract}
+
+<p class="application-intro"><span class="application-stage">/cr-plan</span> · Turn the approved approach into requirements the implementation must satisfy.</p>
+
+::: {.application-cards .contract-cards}
+<div class="application-card">
+<span class="application-label">Definition</span>
+<h3>Poverty headcount</h3>
+<p>Share below <strong>$3 per person per day</strong>, in 2021 PPP.</p>
+<p>Report the change in percentage points.</p>
+</div>
+<div class="application-card selected">
+<span class="application-label">Method</span>
+<h3>One conditional scenario</h3>
+<p>+10 HCI+ points → approximately +10.52% earnings potential.</p>
+<p>Assume welfare × <code>exp(0.1)</code>; keep weights fixed.</p>
+</div>
+<div class="application-card">
+<span class="application-label">Data</span>
+<h3>Colombia, 2014</h3>
+<p>Full survey population, through PIP Table Maker.</p>
+<p>Fixed release: <code>20260401_TEST</code>.</p>
+</div>
+:::
+
+<div class="contract-output">
+<span class="application-label">Completion criteria</span>
+<p><strong>One two-row table · one chart · one short interpretation.</strong><br>The outputs must agree and state the assumption.</p>
+</div>
+
+::: {.notes}
+**Suggested time: 2–3 minutes.**
+
+This combines the planning explanation and the concrete contract into one slide. The approved plan fixes definition, method, and data before `/cr-work` begins.
+
+The plan was saved to `.cg-docs/plans/2026-12-16-hci-poverty-training-static-benchmark.md`. It records the full `COL_2014_GEIH_INC_ALL` survey population and release `20260401_TEST`, with no education restriction or other subgroup filter. It fixes a $3/day poverty line in 2021 PPP, a 10-point HCI+ scenario, proportional scaling of all household welfare, and unchanged weights.
+
+The calculation uses two equivalent Table Maker headcount calls: baseline at `z = 3`, and the scenario at `z = 3 / exp(0.1)` on the unchanged distribution. A household is below $3 after uniform welfare scaling exactly when its original welfare is below the adjusted threshold. This avoids pretending that Table Maker observed a new income distribution.
+
+The implementation had to verify the survey, release, PPP field, and matching observation counts. It also had to produce exactly two rows, a matching chart, and a short interpretation. Sensitivity analysis, education subgroups, inequality, decomposition, dynamics, and causal estimation were explicitly outside scope.
+
+The full plan contains more checks than fit on a presentation slide. Use the three cards to explain the contract, and keep technical details available for questions.
+
+Evidence: `assets/plan-choices.webp`, `assets/plan-implementation.webp`, `assets/plan-checks.webp`, and `assets/plan-limits.webp`.
+:::
+
+## `/cr-work`: execute the approved plan {.application-slide #application-work}
+
+<p class="application-intro">The plan becomes inspectable code, outputs, and checks.</p>
+
+::: {.application-columns}
+<div>
+<div class="work-run">
+<code>/cr-work</code>
+<p>Implement the approved plan within its agreed scope.</p>
+</div>
+<div class="screenshot-window work-window">
+<img src="assets/work-completed.webp" alt="Actual work completion report listing the headcount CSV and figure, summary, R script, tests, and derivation note.">
+</div>
+<p class="application-caption">Actual completion report · output list excerpt.</p>
+</div>
+<div class="application-callouts">
+<div class="application-callout">
+<span class="callout-number">CODE</span>
+<h3>Inspect the R script</h3>
+<p>The agreed inputs and calculation are explicit.</p>
+</div>
+<div class="application-callout">
+<span class="callout-number">OUTPUTS</span>
+<h3>Compare the deliverables</h3>
+<p>Table, figure, and interpretation must agree.</p>
+</div>
+<div class="application-callout">
+<span class="callout-number">CHECKS</span>
+<h3>Read what was verified</h3>
+<p>Execution is followed by a separate review.</p>
+</div>
+</div>
+:::
+
+<div class="application-takeaway">The agent implements the contract. <strong>The researcher inspects the work.</strong></div>
+
+::: {.notes}
+**Suggested time: 2–3 minutes; optionally open the local script.**
+
+The command and sentence above it summarize the implementation instruction; they are not a verbatim chat transcript. The image is an actual excerpt of the output list from the work completion report.
+
+The agent reported a successful authorized live Table Maker run, matching metadata and population checks, and passing required-artifact checks. It reported 783,745 survey observations. These are survey observations, not a national population count.
+
+The recorded values were baseline 10.9431%, scenario 9.1330%, and scenario minus baseline −1.8101 percentage points. The final result slide rounds them to two decimals. Save discussion of the magnitude for that slide.
+
+If showing Positron, open `scripts/run_hci_poverty_training.R` and point to the fixed inputs and the two Table Maker calls. Then open the table or chart. This is an optional demonstration cue, not a claim that the script was included or rerun while preparing this presentation.
+
+The work-stage response initially reported no remaining P0/P1 issues. The subsequent `/cr-review` found substantive evidence and execution issues. Use the later review status as the relevant status; the initial completion message did not settle correctness.
+
+Evidence: `assets/work-completed.webp`. Outputs named there are `headcounts.csv`, `headcounts.png`, and `summary.md` under `c-research/results/hci-poverty-training/`, alongside the R script, tests, and derivation note.
+:::
+
+## `/cr-review`: findings become fixes {.application-slide #application-review}
+
+<p class="application-intro">The review challenges the implementation and its evidence. The researcher decides what passes.</p>
+
+::: {.review-grid}
+<div class="review-column-heading">Finding</div>
+<div class="review-column-heading">Recorded fix</div>
+<div class="review-cell">
+<h3>A citation was not enough</h3>
+<p>The earnings equation lacked a verified passage in the evidence record.</p>
+</div>
+<div class="review-cell fix">
+<h3>Verify the source</h3>
+<p>Check the equation and record its exact location.</p>
+</div>
+<div class="review-cell">
+<h3>Old files could look current</h3>
+<p>A failed rerun could leave outputs that still passed checks.</p>
+</div>
+<div class="review-cell fix">
+<h3>Strengthen rerun checks</h3>
+<p>Remove stale outputs and validate against the approved inputs.</p>
+</div>
+:::
+
+<div class="review-status">
+<span class="status-label">Recorded follow-up</span>
+<p>Priority findings addressed; targeted checks passed.<br><strong>The live analysis was not rerun after the fixes.</strong></p>
+</div>
+
+::: {.notes}
+**Suggested time: 3–4 minutes.**
+
+These are two selected examples from the actual separate review, chosen to connect directly to the opening discussion of epistemic risk and circular checking. The rows summarize the findings and fixes; they are not quotations or a claim to display every finding.
+
+**Evidence verification:** the HCI+ earnings conversion had an official citation, but no verified passage in the study's evidence ledger. The fix report says the equation was verified against page 7 of the official methodology note, with the source and locator recorded. Verifying that equation still does not verify the assumed transfer from earnings potential to all household welfare.
+
+**Rerun integrity:** a failed rerun could leave earlier outputs that continued to satisfy file-based checks. The reported fixes tightened output-directory controls and stale-file removal, and validated inputs against independent approved values. Passing checks are useful only in relation to what they actually establish.
+
+Other priority findings included a claim-evidence matrix that linked to an earlier education-subgroup scenario, an unsupported background attribution, and release-validation and output-directory issues. The matrix was relinked to this study's two saved CSV rows; the unsupported attribution was removed.
+
+**Exact recorded status:** the follow-up reports all six requested P0/P1 findings resolved and all 105 training checks passed. P2/P3 findings were left untouched. The combined test run had one legacy checksum failure, attributed to Windows line endings in an earlier study's decision file. The live analysis was not rerun after the fixes, and the saved study outputs were unchanged.
+
+An earlier authorized live run had succeeded. Do not imply that the analysis was never run; equally, do not call these results independently reproduced after the fixes, say the whole suite passed, or say every review issue was closed. This slide describes the session's recorded checks, not a new audit performed when preparing the slides.
+
+The human decision is what to fix, what to rerun, what limitations to accept for a training illustration, and what evidence would be needed before broader research use.
+
+Evidence: `assets/review-findings.webp` and `assets/review-fixes.webp`.
+:::
+
+## `/cr-compound`: preserve what was learned {.application-slide #application-compound}
+
+<p class="application-intro">Save reusable lessons so the next task can build on the work.</p>
+
+<div class="screenshot-window compound-window">
+<img src="assets/compound-saved.webp" alt="Actual confirmation that a lesson titled Verifying a static poverty benchmark was saved for reuse in later reviews.">
+</div>
+<p class="application-caption">Actual saved-lesson confirmation · lessons summarized below.</p>
+
+::: {.application-cards .compound-cards}
+<div class="application-card">
+<span class="application-label">Method</span>
+<h3>Separate the two links</h3>
+<p>Earnings conversion and household-welfare transmission need distinct justification.</p>
+</div>
+<div class="application-card selected">
+<span class="application-label">Evidence</span>
+<h3>Trace each result</h3>
+<p>Link the claim to the exact survey, release, and output rows.</p>
+</div>
+<div class="application-card">
+<span class="application-label">Reruns</span>
+<h3>Make failure visible</h3>
+<p>Old files must not look like the results of a new run.</p>
+</div>
+:::
+
+<div class="application-takeaway">The next researcher can reopen <strong>the reasoning and the limitations</strong>, alongside the final figure.</div>
+
+::: {.notes}
+**Suggested time: 1.5–2 minutes.**
+
+The compound step saved a lesson titled “Verifying a static poverty benchmark.” The actual confirmation describes exactly the three themes shown: distinguish the HCI+ conversion from assumed welfare gains; trace results to the exact survey release and output rows; test that failed reruns cannot leave old results looking current.
+
+Explain the practical value: the next task or reviewer can retrieve a specific lesson learned from this exercise instead of rediscovering the same issue. This preserves project knowledge beyond one chat.
+
+The confirmation explicitly says only the solution note was added. No code, analysis, or study outputs changed. Compounding the lesson did not perform the outstanding live rerun or create new verification evidence. That limitation remains in the review record and should travel with future reuse.
+
+Evidence: `assets/compound-saved.webp`.
+:::
+
+## A conditional benchmark {.application-slide #application-result}
+
+::: {.result-layout}
+<div>
+<div class="screenshot-window result-chart-window">
+<img src="assets/hci-poverty-result.webp" alt="Recorded result for Colombia 2014: baseline poverty headcount 10.94%, scenario 9.13%. The scenario assumes uniform household-welfare scaling by exp(0.1).">
+</div>
+</div>
+<div class="result-summary">
+<span class="application-label">Colombia · 2014</span>
+<h3>Poverty headcount<br>at $3/day, 2021 PPP</h3>
+<div class="result-number">−1.81 pp</div>
+<p>10.94% baseline → 9.13% scenario.</p>
+<p class="result-assumption"><strong>Assumption:</strong> every household's welfare rises by approximately 10.52%.</p>
+<p class="result-limit">A historical illustration under stated assumptions.<br>Live-data rerun pending after fixes.</p>
+</div>
+:::
+
+::: {.notes}
+**Suggested time: 2–3 minutes, then discussion.**
+
+This displays Rossana's supplied plot and values under a conditional presentation title. The calculation shows what happens to the recorded Colombia 2014 distribution under the specified uniform welfare gain. It does not identify the poverty effect of an actual human-capital policy. The full original screenshot is retained in the source bundle.
+
+The approved plan uses the full `COL_2014_GEIH_INC_ALL` survey, release `20260401_TEST`, and $3/day in 2021 PPP. The original live run reported baseline 10.9431%, scenario 9.1330%, and a −1.8101 percentage-point change. The chart rounds these to 10.94% and 9.13%; the slide reports −1.81 percentage points. This is a difference between poverty rates, not a 1.81% relative reduction.
+
+Ten HCI+ index points imply an earnings-potential factor `exp(0.1)`, or a gain of about 10.52%, under the approved log-earnings conversion. Applying that same factor to every household's entire welfare is an additional study assumption. The index is not observed household income, and the exercise does not estimate how quickly a policy would produce such gains.
+
+The full-population weights and survey distribution remain fixed except for the assumed scaling. Headcount records threshold crossings and does not show the size of gains for people who remain below the line. There is no sensitivity analysis in this deliberately bounded example.
+
+**Verification status:** an authorized live run produced the displayed outputs. The separate review checked consistency among the saved CSV, figure, and summary. Priority fixes and 105 training checks were subsequently reported, but no live analysis was rerun after those fixes. The supplied chart therefore remains the recorded illustrative result, not a verified post-fix rerun. Lower-priority findings and the combined-run legacy checksum failure remain as described in the review notes.
+
+Close the application by returning to the training objective: we can explain the narrowed question, the assumption, the code and outputs, the review findings, and the saved lessons. Ask the audience which link they would want to challenge before using this benchmark for research.
+
+Evidence: `assets/hci-poverty-result.webp`, `assets/work-completed.webp`, `assets/plan-choices.webp`, and `assets/review-fixes.webp`. No new empirical analysis was run to prepare this presentation.
+:::
+
+## The first output was a better question. {.application-slide .closing-takeaway-slide #closing-takeaway}
+
+<p class="application-intro">What we carry forward from the workflow.</p>
+
+::: {.application-cards .closing-takeaway-cards}
+<div class="application-card">
+<span class="application-label">Clarify</span>
+<h3>A clearer question</h3>
+<p>A broad ambition becomes a bounded exercise with explicit assumptions.</p>
+</div>
+<div class="application-card selected">
+<span class="application-label">Challenge</span>
+<h3>Work we can challenge</h3>
+<p>Evidence, checks, and limitations remain visible.</p>
+</div>
+<div class="application-card">
+<span class="application-label">Build on</span>
+<h3>Knowledge we can reuse</h3>
+<p>Decisions and lessons are saved for the next task.</p>
+</div>
+:::
+
+<div class="application-takeaway closing-takeaway-line">Move faster while remaining able to <strong>explain the work and take responsibility for it.</strong></div>
+
+::: {.notes}
+**Suggested time: about 1 minute, then discussion.**
+
+This closes the main presentation, drawing on the closing idea in the supplied Zander presentation. The appendix that follows is optional supporting material.
+
+Suggested spoken conclusion:
+
+“We started with a broad question about human capital and poverty. Before producing a number, we had to decide what the first exercise could actually establish and which assumptions we were willing to make.
+
+The workflow helped us turn those decisions into a plan, produce outputs, and examine the evidence behind them. The review still found issues after the initial checks, and we recorded both the fixes and what remained outstanding.
+
+That is the practice I want to carry forward: using AI to accelerate the work while keeping the reasoning, the decisions, and the responsibility visible.”
+
+Leave this slide on screen for discussion. Ask: **“Where in your own work would this be useful—and which decisions would you want to keep explicitly in your hands?”**
+
+The goal is to retain understanding and judgment as execution becomes faster. Multiple AI reviews do not guarantee correctness or remove the need for independent evidence and qualified human review.
+:::
+
+## Review from several angles {.application-slide .review-capabilities-slide #appendix-review-capabilities}
+
+<p class="application-intro"><span class="application-stage">Appendix · Compound GPID</span> · Specialist reviewers are selected for the task.</p>
+
+::: {.review-lenses}
+<div class="review-lens">
+<h3>Methods &amp; claims</h3>
+<p>Do the assumptions, method, and evidence support the conclusions?</p>
+</div>
+<div class="review-lens">
+<h3>Data quality</h3>
+<p>Are inputs, missing values, joins, and weights handled correctly?</p>
+</div>
+<div class="review-lens">
+<h3>Reproducibility</h3>
+<p>Can someone rerun the work with the same inputs and environment?</p>
+</div>
+<div class="review-lens">
+<h3>Code &amp; tests</h3>
+<p>Does the implementation behave correctly, including edge cases?</p>
+</div>
+<div class="review-lens">
+<h3>Architecture &amp; performance</h3>
+<p>Is the design maintainable, efficient, and able to scale?</p>
+</div>
+<div class="review-lens">
+<h3>Adversarial challenge</h3>
+<p>What could break, corrupt data, or expose sensitive information?</p>
+</div>
+:::
+
+<div class="application-takeaway">Coverage depends on the task and review mode. <strong>Prioritized findings support human judgment.</strong></div>
+
+::: {.source-line}
+Sources: Compound GPID [review agents](https://github.com/GPID-WB/compound-gpid/blob/main/docs/reference/agents.md) · [review routing](https://github.com/GPID-WB/compound-gpid/blob/main/.github/shared/review-routing.contract.md).
+:::
+
+::: {.notes}
+**Optional appendix: 1–2 minutes, or use for questions.**
+
+This is a general overview of documented Compound GPID capabilities, not a list of all the reviewers used in the HCI+ demonstration. The six cards are presentation groupings of documented specialties; they are not six command names or a promise that every reviewer runs on every task.
+
+Suggested introduction: **“A review can look at several different ways the work might go wrong. The workflow selects relevant specialists, brings their findings together, and helps us decide what needs attention.”**
+
+**Technical and research review:** `/cg-review` coordinates technical review. `/cr-review` uses the shared technical reviewers and adds research-integrity and relevant methodological checks. Research reviewers cover, when applicable, mathematical consistency, causal identification, econometric reasoning, ML methodology, measurement, source provenance, academic writing, publication outputs, and replication packages. For example, a reviewer can question whether code matches a derivation, whether an identification argument has the required diagnostics, or whether a citation supports the claim attached to it.
+
+**How the six cards map to the documented reviewers:** methods and claims group the relevant CR integrity, methodology, and provenance specialists; data quality covers validation and analytical data handling; reproducibility covers environments and execution, with replication-package review for relevant research tasks; code and tests combine code-quality and testing specialists; architecture and performance combine design and efficiency specialists; adversarial challenge searches for breakage, corruption, and security failures. Documentation and version-control review are also available in the shared set, although omitted as separate cards to keep the slide compact.
+
+**Review modes are different from review lenses.** In `/cg-review`, `light` concentrates on code quality and testing; `standard` includes the shared technical specialties. `data-risk` emphasizes data quality and reproducibility; `architecture` emphasizes design and performance. `full` adds prior-project lessons and adversarial challenge. When no explicit mode is supplied, routing can use the changes' risk signals. Illustrative invocations are `/cg-review data-risk` for analytical pipeline changes and `/cg-review architecture` for a substantial design or performance change. These are examples, not commands used in the HCI+ session.
+
+**Research routing:** `/cr-review` selects additional research specialists according to the plan, task, files, and available evidence artifacts. Its task-specific routing is distinct from the staged `/cg-review` modes. Do not imply that every research reviewer runs every time, that all reviewers necessarily run in parallel, or that multiple agents provide statistically independent validation.
+
+**What comes back:** a saved report with prioritized findings, from P0 blocking issues to P3 minor/advisory issues. A review finding is a reason to inspect, fix, rerun, or qualify the work; it is not automatic research approval. Current `/cr-review` reports findings and hands fixes to `/cg-fix-triage`. Current `/cg-review` can apply eligible safe fixes by default; `--report-only` disables automatic fixing. Consequential statistical, welfare, or weight changes remain manual decisions.
+
+Primary sources checked while preparing this appendix:
+
+- [Agent reference](https://github.com/GPID-WB/compound-gpid/blob/main/docs/reference/agents.md): technical and research specialties.
+- [Review routing contract](https://github.com/GPID-WB/compound-gpid/blob/main/.github/shared/review-routing.contract.md): staged technical modes and selection rules.
+- [cg-review prompt](https://github.com/GPID-WB/compound-gpid/blob/main/.github/prompts/cg-review.prompt.md): scope, specialist dispatch, findings, and fix behavior.
+- [cr-review prompt](https://github.com/GPID-WB/compound-gpid/blob/main/.github/prompts/cr-review.prompt.md): shared and research-specific review, conditional routing, and report handoff.
+:::
